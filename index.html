@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>K Yashwanth MDM Core</title>
+    <meta
+      name="description"
+      content="A brutalist MCP client for collapsing chaotic enterprise data into Golden Records."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar" aria-label="Project header">
+        <a class="brand" href="#top" aria-label="K Yashwanth MDM Core home">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>k-yashwanth-mdm-core</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#sandbox">Try It</a>
+          <a href="#mcp">Result</a>
+          <a href="#lineage">Audit</a>
+        </nav>
+      </header>
+
+      <section id="top" class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="kicker">MCP SERVER / JAVA ENGINE / GOLDEN RECORDS</p>
+          <h1 id="hero-title">One customer. Many messy records. One trusted Golden Record.</h1>
+          <p class="hero-subcopy">
+            This demo shows duplicate customer rows from different systems, sends them through an MCP-style
+            reconciliation pipeline, and returns the clean survivor record with a full audit trail.
+          </p>
+          <div class="terminal-strip" aria-live="polite">
+            <span class="prompt">mdm&gt;</span>
+            <span id="terminal-output">booting reconciliation kernel...</span>
+          </div>
+        </div>
+        <aside class="protocol-panel" aria-label="MCP server capabilities">
+          <div class="panel-head">
+            <span>SERVER</span>
+            <strong>mcp-v1</strong>
+          </div>
+          <dl>
+            <div>
+              <dt>name</dt>
+              <dd>k-yashwanth-mdm-core</dd>
+            </div>
+            <div>
+              <dt>what happens</dt>
+              <dd>ingest dirty CSV, merge duplicates, show lineage</dd>
+            </div>
+            <div>
+              <dt>strategy</dt>
+              <dd>O(N) match-key hashing + comparator scoring</dd>
+            </div>
+          </dl>
+        </aside>
+      </section>
+
+      <section id="sandbox" class="sandbox" aria-labelledby="sandbox-title">
+        <div class="section-heading">
+          <p class="kicker">STEP 1 / DIRTY INPUT</p>
+          <h2 id="sandbox-title">Start with records that look similar, but disagree.</h2>
+          <p class="section-copy">
+            Use the larger sample to explain the demo quickly, upload your own CSV, or paste rows directly into
+            the input box.
+          </p>
+        </div>
+        <div class="flow-guide" aria-label="Demo flow">
+          <div>
+            <strong>1. Load</strong>
+            <span>Use example data, upload a CSV, or paste your own rows.</span>
+          </div>
+          <div>
+            <strong>2. Match</strong>
+            <span>The MCP tool groups rows by phone, email, and name signals.</span>
+          </div>
+          <div>
+            <strong>3. Prove</strong>
+            <span>The result shows the survivor and which IDs were collapsed.</span>
+          </div>
+        </div>
+        <div id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-describedby="drop-help">
+          <textarea
+            id="payload-input"
+            spellcheck="false"
+            aria-label="Dirty CSV payload"
+            placeholder="Load the example, choose a CSV file, paste rows, or drag a .csv file here..."
+          ></textarea>
+          <p id="drop-help" class="drop-help">Expected columns: id, name, email, phone, source, updated_at.</p>
+        </div>
+        <div class="sandbox-actions">
+          <button id="sample-button" class="secondary-button" type="button">LOAD EXAMPLE DATA</button>
+          <label class="file-button" for="csv-upload">
+            <span>UPLOAD CSV</span>
+            <input id="csv-upload" type="file" accept=".csv,text/csv" />
+          </label>
+          <button id="execute-button" class="execute-button" type="button" disabled>RUN RECONCILIATION</button>
+        </div>
+        <p id="file-status" class="file-status">No CSV selected.</p>
+      </section>
+
+      <section id="mcp" class="execution" aria-labelledby="execution-title">
+        <div class="section-heading">
+          <p class="kicker">STEP 2 / CLEAN OUTPUT</p>
+          <h2 id="execution-title">The screen explains what changed.</h2>
+          <p class="section-copy">
+            The left panel is the messy source feed. The right panel is the clean set of Golden Records produced
+            by the reconciliation tool.
+          </p>
+        </div>
+        <div class="result-summary" aria-label="Reconciliation summary">
+          <div>
+            <span>Before</span>
+            <strong id="summary-before">0 records</strong>
+          </div>
+          <div>
+            <span>Duplicates found</span>
+            <strong id="summary-duplicates">0 collapsed</strong>
+          </div>
+          <div>
+            <span>After</span>
+            <strong id="summary-after">0 Golden Records</strong>
+          </div>
+        </div>
+        <div class="split-pane">
+          <section class="data-panel" aria-label="Raw input stream">
+            <div class="data-panel-head">
+              <span>BEFORE / RAW SOURCE ROWS</span>
+              <span id="input-count">0 ROWS</span>
+            </div>
+            <pre id="raw-output">Awaiting payload...</pre>
+          </section>
+          <section class="data-panel output-panel" aria-label="Golden Record output">
+            <div class="data-panel-head">
+              <span>AFTER / TRUSTED SURVIVORS</span>
+              <span id="output-count">0 SURVIVORS</span>
+            </div>
+            <div id="golden-output" class="record-list">Run reconciliation to see the clean survivor records.</div>
+          </section>
+        </div>
+      </section>
+
+      <section id="lineage" class="lineage" aria-labelledby="lineage-title">
+        <div class="section-heading">
+          <p class="kicker">STEP 3 / AUDIT TRAIL</p>
+          <h2 id="lineage-title">What got merged, and why.</h2>
+          <p class="section-copy">
+            Each card explains the final record, the older records that were folded into it, and the simple reason
+            the system treated them as the same person.
+          </p>
+        </div>
+        <div id="lineage-output" class="lineage-box">Run reconciliation to see the merge explanation.</div>
+      </section>
+    </main>
+
+    <footer class="telemetry" aria-label="MCP telemetry">
+      <span id="ingest-metric">RAW_INGEST: 0 ROWS</span>
+      <span id="collapsed-metric">DUPLICATES_COLLAPSED: 0</span>
+      <span>TIME_COMPLEXITY: O(N)</span>
+      <span id="time-metric">EXECUTION_TIME: 0ms</span>
+      <span id="mode-metric">MODE: LOCAL_SIMULATION</span>
+    </footer>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
