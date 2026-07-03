@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>K Yashwanth MDM Core</title>
+    <meta
+      name="description"
+      content="A brutalist MCP client for collapsing chaotic enterprise data into Golden Records."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar" aria-label="Project header">
+        <a class="brand" href="#top" aria-label="K Yashwanth MDM Core home">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>k-yashwanth-mdm-core</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#sandbox">Try It</a>
+          <a href="#mcp">Result</a>
+          <a href="#lineage">Audit</a>
+        </nav>
+      </header>
+
+      <section id="top" class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="kicker">JAVA COLLECTIONS / MDM / GOLDEN RECORDS</p>
+          <h1 id="hero-title">Find the duplicates before they find your customers.</h1>
+          <p class="hero-subcopy">
+            A core Java reconciliation engine groups messy CRM rows with a normalized match key, picks the most
+            complete survivor, and keeps the merge trail ready for review.
+          </p>
+          <div class="hero-actions" aria-label="Primary actions">
+            <a class="hero-button" href="#sandbox">Run the demo</a>
+            <a class="ghost-link" href="#lineage">See audit trail</a>
+          </div>
+          <div class="hero-proof" aria-label="Demo proof points">
+            <div>
+              <span id="hero-raw-count">21</span>
+              <strong>raw rows</strong>
+            </div>
+            <div>
+              <span id="hero-merge-count">9</span>
+              <strong>duplicates collapsed</strong>
+            </div>
+            <div>
+              <span>O(N)</span>
+              <strong>Map grouping</strong>
+            </div>
+          </div>
+          <div class="terminal-strip" aria-live="polite">
+            <span class="prompt">mdm&gt;</span>
+            <span id="terminal-output">booting reconciliation kernel...</span>
+          </div>
+        </div>
+        <aside class="protocol-panel live-panel" aria-label="Live reconciliation preview">
+          <div class="panel-head live-panel-head">
+            <span>LIVE CLUSTER</span>
+            <strong id="hero-status">MATCHING</strong>
+          </div>
+          <div class="merge-visual" aria-hidden="true">
+            <div class="source-stack">
+              <div class="source-row row-a">
+                <span>Legacy_DB</span>
+                <strong>K Yashwanth</strong>
+                <em>555-0199</em>
+              </div>
+              <div class="source-row row-b">
+                <span>Salesforce</span>
+                <strong>K Yashwanth</strong>
+                <em>(555) 0199</em>
+              </div>
+              <div class="source-row row-c">
+                <span>SAP</span>
+                <strong>K Yashwanth</strong>
+                <em>+1 555 0199</em>
+              </div>
+            </div>
+            <div class="match-key">
+              <span>match key</span>
+              <strong>phone:5550199</strong>
+            </div>
+            <div class="golden-preview">
+              <span>Golden Record</span>
+              <strong>CRM-889</strong>
+              <em>merged: L-001, ERP-77</em>
+            </div>
+          </div>
+          <div class="panel-metrics">
+            <div>
+              <span>structure</span>
+              <strong>Map + Set</strong>
+            </div>
+            <div>
+              <span>survivor rule</span>
+              <strong>Completeness</strong>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="sandbox" class="sandbox" aria-labelledby="sandbox-title">
+        <div class="section-heading">
+          <p class="kicker">STEP 1 / DIRTY INPUT</p>
+          <h2 id="sandbox-title">Start with records that look similar, but disagree.</h2>
+          <p class="section-copy">
+            Use the larger sample to explain the demo quickly, upload your own CSV, or paste rows directly into
+            the input box.
+          </p>
+        </div>
+        <div class="flow-guide" aria-label="Demo flow">
+          <div>
+            <strong>1. Load</strong>
+            <span>Use example data, upload a CSV, or paste your own rows.</span>
+          </div>
+          <div>
+            <strong>2. Match</strong>
+            <span>The MCP tool groups rows by phone, email, and name signals.</span>
+          </div>
+          <div>
+            <strong>3. Prove</strong>
+            <span>The result shows the survivor and which IDs were collapsed.</span>
+          </div>
+        </div>
+        <div id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-describedby="drop-help">
+          <textarea
+            id="payload-input"
+            spellcheck="false"
+            aria-label="Dirty CSV payload"
+            placeholder="Load the example, choose a CSV file, paste rows, or drag a .csv file here..."
+          ></textarea>
+          <p id="drop-help" class="drop-help">Expected columns: id, name, email, phone, source, updated_at.</p>
+        </div>
+        <div class="sandbox-actions">
+          <button id="sample-button" class="secondary-button" type="button">LOAD EXAMPLE DATA</button>
+          <label class="file-button" for="csv-upload">
+            <span>UPLOAD CSV</span>
+            <input id="csv-upload" type="file" accept=".csv,text/csv" />
+          </label>
+          <button id="execute-button" class="execute-button" type="button" disabled>RUN RECONCILIATION</button>
+        </div>
+        <p id="file-status" class="file-status">No CSV selected.</p>
+      </section>
+
+      <section id="mcp" class="execution" aria-labelledby="execution-title">
+        <div class="section-heading">
+          <p class="kicker">STEP 2 / CLEAN OUTPUT</p>
+          <h2 id="execution-title">The screen explains what changed.</h2>
+          <p class="section-copy">
+            The left panel is the messy source feed. The right panel is the clean set of Golden Records produced
+            by the reconciliation tool.
+          </p>
+        </div>
+        <div class="result-summary" aria-label="Reconciliation summary">
+          <div>
+            <span>Before</span>
+            <strong id="summary-before">0 records</strong>
+          </div>
+          <div>
+            <span>Duplicates found</span>
+            <strong id="summary-duplicates">0 collapsed</strong>
+          </div>
+          <div>
+            <span>After</span>
+            <strong id="summary-after">0 Golden Records</strong>
+          </div>
+        </div>
+        <div class="split-pane">
+          <section class="data-panel" aria-label="Raw input stream">
+            <div class="data-panel-head">
+              <span>BEFORE / RAW SOURCE ROWS</span>
+              <span id="input-count">0 ROWS</span>
+            </div>
+            <pre id="raw-output">Awaiting payload...</pre>
+          </section>
+          <section class="data-panel output-panel" aria-label="Golden Record output">
+            <div class="data-panel-head">
+              <span>AFTER / TRUSTED SURVIVORS</span>
+              <span id="output-count">0 SURVIVORS</span>
+            </div>
+            <div class="panel-actions">
+              <button id="export-golden-button" class="export-button" type="button" disabled>DOWNLOAD GOLDEN CSV</button>
+            </div>
+            <div id="golden-output" class="record-list">Run reconciliation to see the clean survivor records.</div>
+          </section>
+        </div>
+      </section>
+
+      <section id="lineage" class="lineage" aria-labelledby="lineage-title">
+        <div class="section-heading">
+          <p class="kicker">STEP 3 / AUDIT TRAIL</p>
+          <h2 id="lineage-title">What got merged, and why.</h2>
+          <p class="section-copy">
+            Each card explains the final record, the older records that were folded into it, and the simple reason
+            the system treated them as the same person.
+          </p>
+        </div>
+        <div class="panel-actions lineage-actions">
+          <button id="export-audit-button" class="export-button" type="button" disabled>DOWNLOAD AUDIT JSON</button>
+        </div>
+        <div id="lineage-output" class="lineage-box">Run reconciliation to see the merge explanation.</div>
+      </section>
+    </main>
+
+    <footer class="telemetry" aria-label="MCP telemetry">
+      <span id="ingest-metric">RAW_INGEST: 0 ROWS</span>
+      <span id="collapsed-metric">DUPLICATES_COLLAPSED: 0</span>
+      <span>TIME_COMPLEXITY: O(N)</span>
+      <span id="time-metric">EXECUTION_TIME: 0ms</span>
+      <span id="mode-metric">MODE: LOCAL_SIMULATION</span>
+    </footer>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
